@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'app.apps.AppConfig',
+    'services.apps.GoogleBooksApiConfig'
 ]
 
 MIDDLEWARE = [
@@ -127,3 +128,12 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+GOOGLE_BOOKS_API_KEY = os.getenv(
+    "GOOGLE_BOOKS_API_KEY"
+)
